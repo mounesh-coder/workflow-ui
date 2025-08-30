@@ -1,0 +1,360 @@
+/* Connection Container */
+.connection {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.connection:hover {
+  filter: brightness(1.2);
+}
+
+.connection.selected {
+  filter: brightness(1.3);
+}
+
+/* Connection Line */
+.connection-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+}
+
+.connection-line:hover {
+  stroke-width: 3;
+}
+
+.connection.selected .connection-line {
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Connection Arrow */
+.connection-arrow {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+}
+
+.connection-arrow:hover {
+  stroke-width: 3;
+}
+
+.connection.selected .connection-arrow {
+  stroke-width: 3;
+}
+
+/* Connection Label */
+.connection-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.connection:hover .connection-label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.connection.selected .connection-label {
+  font-weight: 600;
+  font-size: 13px;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Connection Types */
+.connection[data-type="success"] .connection-line,
+.connection[data-type="success"] .connection-arrow {
+  stroke: var(--success-color);
+}
+
+.connection[data-type="error"] .connection-line,
+.connection[data-type="error"] .connection-arrow {
+  stroke: var(--danger-color);
+}
+
+.connection[data-type="warning"] .connection-line,
+.connection[data-type="warning"] .connection-arrow {
+  stroke: var(--warning-color);
+}
+
+.connection[data-type="info"] .connection-line,
+.connection[data-type="info"] .connection-arrow {
+  stroke: var(--info-color);
+}
+
+/* Connection States */
+.connection.loading {
+  stroke-dasharray: 5, 5;
+  animation: connectionDash 1s linear infinite;
+}
+
+@keyframes connectionDash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.connection.error {
+  stroke: var(--danger-color);
+  stroke-width: 3;
+  animation: connectionError 0.5s ease-in-out;
+}
+
+@keyframes connectionError {
+  0%, 100% { stroke-width: 3; }
+  50% { stroke-width: 5; }
+}
+
+.connection.success {
+  stroke: var(--success-color);
+  stroke-width: 3;
+  animation: connectionSuccess 0.5s ease-in-out;
+}
+
+@keyframes connectionSuccess {
+  0% { stroke-width: 3; }
+  50% { stroke-width: 4; }
+  100% { stroke-width: 3; }
+}
+
+/* Connection Hover Effects */
+.connection:hover .connection-line {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+.connection:hover .connection-arrow {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* Connection Selection Indicator */
+.connection.selected::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 2px dashed var(--primary-color);
+  border-radius: 10px;
+  pointer-events: none;
+  animation: connectionSelectionPulse 2s infinite;
+}
+
+@keyframes connectionSelectionPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Connection Context Menu */
+.connection-context-menu {
+  position: absolute;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  min-width: 150px;
+  z-index: 1000;
+  animation: contextMenuSlide 0.2s ease-out;
+}
+
+.connection-context-menu-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.connection-context-menu-item:hover {
+  background: var(--light-color);
+}
+
+.connection-context-menu-item.danger {
+  color: var(--danger-color);
+}
+
+.connection-context-menu-item.danger:hover {
+  background: #ffebee;
+}
+
+/* Connection Animation for New Connections */
+@keyframes connectionAppear {
+  from {
+    opacity: 0;
+    stroke-dasharray: 0, 1000;
+  }
+  to {
+    opacity: 1;
+    stroke-dasharray: 1000, 0;
+  }
+}
+
+.connection.new {
+  animation: connectionAppear 0.5s ease-out;
+}
+
+/* Connection Flow Animation */
+.connection.flowing {
+  stroke-dasharray: 5, 5;
+  animation: connectionFlow 2s linear infinite;
+}
+
+@keyframes connectionFlow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* Connection Pulse Effect */
+.connection.pulsing {
+  animation: connectionPulse 1s ease-in-out infinite;
+}
+
+@keyframes connectionPulse {
+  0%, 100% {
+    stroke-width: 2;
+  }
+  50% {
+    stroke-width: 4;
+  }
+}
+
+/* Connection Highlight */
+.connection.highlighted {
+  stroke: var(--primary-color);
+  stroke-width: 4;
+  filter: drop-shadow(0 0 8px rgba(33, 150, 243, 0.6));
+}
+
+/* Connection Disabled State */
+.connection.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.connection.disabled .connection-line,
+.connection.disabled .connection-arrow {
+  stroke: #999;
+}
+
+/* Connection Validation States */
+.connection.valid {
+  stroke: var(--success-color);
+}
+
+.connection.invalid {
+  stroke: var(--danger-color);
+  stroke-width: 3;
+  stroke-dasharray: 5, 5;
+}
+
+.connection.warning {
+  stroke: var(--warning-color);
+  stroke-width: 3;
+}
+
+/* Connection Direction Indicators */
+.connection[data-direction="forward"] .connection-arrow {
+  marker-end: url(#arrowhead-forward);
+}
+
+.connection[data-direction="backward"] .connection-arrow {
+  marker-start: url(#arrowhead-backward);
+}
+
+.connection[data-direction="bidirectional"] .connection-arrow {
+  marker-end: url(#arrowhead-forward);
+  marker-start: url(#arrowhead-backward);
+}
+
+/* Connection Weight Visualization */
+.connection[data-weight="light"] {
+  stroke-width: 1;
+}
+
+.connection[data-weight="normal"] {
+  stroke-width: 2;
+}
+
+.connection[data-weight="heavy"] {
+  stroke-width: 3;
+}
+
+.connection[data-weight="critical"] {
+  stroke-width: 4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .connection-label {
+    font-size: 10px;
+  }
+  
+  .connection:hover .connection-label {
+    font-size: 11px;
+  }
+  
+  .connection.selected .connection-label {
+    font-size: 11px;
+  }
+}
+
+/* Connection Tooltip */
+.connection-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.connection:hover .connection-tooltip {
+  opacity: 1;
+}
+
+/* Connection Performance Optimization */
+.connection {
+  will-change: stroke-width, opacity, transform;
+}
+
+.connection:hover {
+  will-change: stroke-width, opacity, transform;
+}
+
+/* Connection Accessibility */
+.connection:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Connection Print Styles */
+@media print {
+  .connection {
+    stroke: black;
+    stroke-width: 1;
+  }
+  
+  .connection-label {
+    fill: black;
+    font-size: 8px;
+  }
+  
+  .connection-arrow {
+    stroke: black;
+  }
+}
